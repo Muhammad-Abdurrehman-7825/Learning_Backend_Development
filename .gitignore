@@ -12,6 +12,7 @@ node_modules/
 *.pem
 *.key
 atlas-credentials.env
+.md
 
 
 # React / Vite / Frontend Production Builds
@@ -46,6 +47,9 @@ pids/
 data/db/
 *.bson
 *.wt
+db/
+db.js
+
 
 # Operating System Files
 .DS_Store
