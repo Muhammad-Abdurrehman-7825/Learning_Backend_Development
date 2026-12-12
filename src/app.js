@@ -5,8 +5,8 @@ const noteModel = require('./models/note.model');   // Import the note model fro
 const app = express();      // Create a server instance of the Express application
 app.use(express.json());
 
-const notes = [];
 
+// Create a new note
 app.post('/notes', async (req, res) =>{
     // console.log(req.body);    
     const data = req.body;
@@ -22,23 +22,43 @@ app.post('/notes', async (req, res) =>{
 
 });
 
-app.get('/notes', (req, res)=> {
+// Get All notes
+app.get('/notes', async (req, res)=> {
+
+    const notes = await noteModel.find(); 
+
     res.status(200).json({
         message: 'Notes retrieved successfully',
         notes: notes
     })
 });
 
-app.delete('/notes/:index', (req, res) => {
-    const index = req.params.index;
-    
-    delete notes[index];
+// Get a single note by id
+app.get('/notes/:id', async (req, res)=> {
+    const id = req.params.id;
+
+    const note = await noteModel.findById(id); 
+
+    res.status(200).json({
+        message: 'Note retrieved successfully',
+        note: note
+    })
+});
+
+
+
+// Delete a note by id
+app.delete('/notes/:id', async (req, res) => {
+    const id = req.params.id;
+
+    await noteModel.findByIdAndDelete(id);
 
     res.status(200).json({
         message: 'Note deleted successfully',
     })
 
 });
+
 
 app.patch('/notes/:index', (req, res ) =>{
     const index = req.params.index;
