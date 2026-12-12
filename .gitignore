@@ -11,6 +11,8 @@ node_modules/
 .env.production.local
 *.pem
 *.key
+atlas-credentials.env
+
 
 # React / Vite / Frontend Production Builds
 build/
