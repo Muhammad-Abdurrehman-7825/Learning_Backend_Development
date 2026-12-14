@@ -62,14 +62,12 @@ app.delete('/notes/:id', async (req, res) => {
 });
 
 
-app.patch('/notes/:index', (req, res ) =>{
-    const index = req.params.index;
-    const description = req.body.description;
-    const title = req.body.title;
+app.patch('/notes/:id', async (req, res ) => {
+    const id = req.params.id;
+    const Description = req.body.description;
+    const Title = req.body.title;
 
-
-    notes[index].title = title;
-    notes[index].description = description;
+    await noteModel.findByIdAndUpdate(id, {title: Title, description: Description});
 
     res.status(200).json({
         message: 'Note updated successfully',
