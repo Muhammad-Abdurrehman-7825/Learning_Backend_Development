@@ -1,6 +1,8 @@
 
 const express = require('express');
 const noteModel = require('./models/note.model');   // Import the note model from the note.model.js file
+const dotenv = require('dotenv');   // Import the dotenv package to load environment variables from a .env file
+dotenv.config();   // Load environment variables from the .env file
 
 const app = express();      // Create a server instance of the Express application
 app.use(express.json());

@@ -1,4 +1,5 @@
-
+const dotenv = require('dotenv');   // Import the dotenv package to load environment variables from a .env file
+dotenv.config();   // Load environment variables from the .env file
 const mongoose = require('mongoose');
 
 async function connectDatabase() {
