@@ -62,3 +62,9 @@ Desktop.ini
 *.swp
 *.swo
 *~
+
+
+.postman/
+postman
+
+
