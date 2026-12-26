@@ -1,0 +1,81 @@
+
+# ==========================================
+# Dependencies
+# ==========================================
+node_modules/
+**/node_modules/
+.pnp
+.pnp.js
+
+# ==========================================
+# Environment Variables & Secrets
+# ==========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+*.pem
+
+# ==========================================
+# Production Builds (React / Vite / Next)
+# ==========================================
+/client/build
+/client/dist
+/build
+/dist
+.next/
+out/
+
+# ==========================================
+# Logs & Debugging
+# ==========================================
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# Testing & Coverage
+# ==========================================
+/coverage
+.nyc_output
+
+# ==========================================
+# Caches & Temporary Files
+# ==========================================
+.npm
+.eslintcache
+.stylelintcache
+.cache/
+*.tsbuildinfo
+tmp/
+temp/
+
+# ==========================================
+# Local Database / Uploads (Optional)
+# ==========================================
+# Uncomment if you store local MongoDB dumps or user uploads during dev
+# /data/db
+# /server/uploads/*
+# !/server/uploads/.gitkeep
+
+# ==========================================
+# OS & IDE / Editor Files
+# ==========================================
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+
+
