@@ -13,5 +13,6 @@ const upload = multer({
 
 router.post("/upload-track", upload.single("track"), trackController.createTrack);
 
+router.post("/create-album", trackController.createAlbum);
 
 module.exports = router;
