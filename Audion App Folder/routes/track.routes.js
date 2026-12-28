@@ -18,6 +18,13 @@ router.post("/create-album", authMiddleware.authArtist, trackController.createAl
 
 router.get("/get-all-tracks", authMiddleware.authUser, trackController.getAllTracks);
 
+router.get("/get-all-albums", authMiddleware.authUser, trackController.getAllAlbums);
+
+router.get("/get-album/:albumId", authMiddleware.authUser, trackController.getAlbumById);
+
+router.get("/get-track/:trackId", authMiddleware.authUser, trackController.getTrackById);
+
+
 
 
 module.exports = router;

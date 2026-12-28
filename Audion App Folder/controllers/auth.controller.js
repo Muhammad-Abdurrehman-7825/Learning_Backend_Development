@@ -84,4 +84,14 @@ async function loginUser(req, res) {
 }
 
 
-module.exports = { registerUser, loginUser }
+// Logout user fuction:
+async function logoutUser(req, res){
+    res.clearCookie("LoginToken");
+    res.status(200).json({
+        message: "Logged out successfully."
+    });
+}
+
+
+
+module.exports = { registerUser, loginUser, logoutUser }

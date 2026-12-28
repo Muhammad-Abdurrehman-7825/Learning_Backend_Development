@@ -73,8 +73,8 @@ async function createAlbum(req, res) {
 }
 
 // Get All tracks function:
-async function getAllTracks(req, res){
-    const tracks = await trackModel.find().populate("artist", "name username email"); 
+async function getAllTracks(req, res) {
+    const tracks = await trackModel.find().limit(10).populate("artist", "name username email");
 
     res.status(200).json({
         message: "All Tracks fetched successfully.",
@@ -83,6 +83,44 @@ async function getAllTracks(req, res){
 
 }
 
+// Get All Albums function:
+async function getAllAlbums(req, res) {
+    const albums = await albumModel.find().select("title artist").populate("artist", "name username email");
+
+    res.status(200).json({
+        message: "All Albums fetched successfully.",
+        albums: albums
+    })
+
+}
+
+// Get Album by Id function:
+async function getAlbumById(req, res) {
+
+    const albumId = req.params.albumId;
+
+    const album = await albumModel.findById(albumId).populate("artist", "name username email").populate("tracks");
+
+    return res.status(200).json({
+        message: "Album fetched successfully!",
+        album: album
+    })
+
+}
+
+// Get track by Id function:
+async function getTrackById(req, res) {
+    const trackId = req.params.trackId;
+
+    const track = await trackModel.findById(trackId);
+
+    return res.status(200).json({
+        message: "Track fetched successfully!",
+        track: track
+    })
+}
 
 
-module.exports = { createTrack, createAlbum, getAllTracks };
+
+
+module.exports = { createTrack, createAlbum, getAllTracks, getAllAlbums, getAlbumById, getTrackById, };
