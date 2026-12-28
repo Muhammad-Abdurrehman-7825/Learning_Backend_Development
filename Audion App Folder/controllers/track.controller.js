@@ -8,91 +8,81 @@ const { uploadFile } = require("../services/storage.services");
 
 const albumModel = require("../models/album.model");
 
-
+// Create/upload track function:
 async function createTrack(req, res) {
 
     const token = req.cookies.LoginToken;
 
-    if (!token) {
-        return res.status(401).json({ message: "You are not authorized" });
-    }
 
-    try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        if (decoded.role !== "artist") {
-            return res.status(403).json({ message: "You are not allowed to create Track. Only artists can create track." });
+
+    const { title } = req.body;
+    const file = req.file;
+
+    const result = await uploadFile(file.buffer.toString("base64"));
+
+    const track = await trackModel.create({
+        uri: result.url,
+        title,
+        artist: decoded.id
+    });
+
+    res.status(201).json({
+        message: "Track created successfully",
+        track: {
+            id: track._id,
+            uri: track.uri,
+            title: track.title,
+            artist: track.artist
         }
+    });
 
 
-        const { title } = req.body;
-        const file = req.file;
-
-        const result = await uploadFile(file.buffer.toString("base64"));
-
-        const track = await trackModel.create({
-            uri: result.url,
-            title,
-            artist: decoded.id
-        });
-
-        res.status(201).json({
-            message: "Track created successfully",
-            track: {
-                id: track._id,
-                uri: track.uri,
-                title: track.title,
-                artist: track.artist
-            }
-        });
-
-    } catch (err) {
-        return res.status(500).json({ message: "Failed to create track.", err });
-    }
 
 }
 
 // ---------------------------------------
 
+// Create Album function:
 async function createAlbum(req, res) {
     const token = req.cookies.LoginToken;
 
-    if (!token) {
-        return res.status(401).json({ message: "You are not authorized." });
-    }
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-    try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const { title, tracks } = req.body;
 
-        if (decoded.role !== "artist") {
-            return res.status(401).json({ message: "You don't have permisson to create an album. Only artist can create an album." });
+    const album = await albumModel.create({
+        title,
+        artist: decoded.id,
+        tracks: tracks
+    });
+
+    res.status(201).json({
+        message: "Album created successfully!",
+        album: {
+            id: album._id,
+            title: album.title,
+            artist: album.artist,
+            tracks: album.tracks
         }
+    });
 
-        const { title, trackIds } = req.body;
 
-        const album = await albumModel.create({
-            title,
-            artist: decoded.id,
-            tracks: trackIds
-        });
 
-        res.status(201).json({
-            message: "Album created successfully!",
-            album: {
-                id: album._id,
-                title: album.title,
-                artist: album.artist,
-                tracks: album.tracks
-            }
-        });
+}
 
-    } catch (err) {
-        console.error(err);
-        return res.status(401).json({ message: "You are not authorized." });
-    }
+// Get All tracks function:
+async function getAllTracks(req, res){
+    const tracks = await trackModel.find().populate("artist", "name username email"); 
+
+    res.status(200).json({
+        message: "All Tracks fetched successfully.",
+        tracks: tracks
+    })
 
 }
 
 
 
-module.exports = { createTrack, createAlbum };
+module.exports = { createTrack, createAlbum, getAllTracks };
