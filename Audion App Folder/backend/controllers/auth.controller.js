@@ -28,7 +28,7 @@ async function registerUser(req, res) {
         role: user.role
     }, process.env.JWT_SECRET);
 
-    res.cookie("registerationToken", token);
+    res.cookie("LoginToken", token);
 
     res.status(201).json({
         message: "User registered successfully",
@@ -37,7 +37,7 @@ async function registerUser(req, res) {
             name: user.name,
             username: user.username,
             email: user.email,
-            password: user.password,
+            // password: user.password,
             role: user.role
         }
 
@@ -69,7 +69,10 @@ async function loginUser(req, res) {
         role: user.role
     }, process.env.JWT_SECRET);
 
-    res.cookie("LoginToken", token);
+    res.cookie("LoginToken", token, {
+        httpOnly: true,
+        sameSite: "lax"
+    });
 
     res.status(200).json({
         message: "User logged in successfully!",
@@ -86,7 +89,11 @@ async function loginUser(req, res) {
 
 // Logout user fuction:
 async function logoutUser(req, res){
-    res.clearCookie("LoginToken");
+    res.clearCookie("LoginToken", {
+        httpOnly: true,
+        sameSite: "lax"
+    });
+    
     res.status(200).json({
         message: "Logged out successfully."
     });
